@@ -11,10 +11,9 @@ const year = new Date().getFullYear();
     </div>
     <div class="mt-14 grid gap-10 md:grid-cols-4">
       <div class="md:col-span-2">
-        <p class="font-display text-3xl">Eventos a medida <em>en Toledo</em></p>
+        <p class="font-display text-3xl">Eventos a medida <em>para empresas</em></p>
         <p class="mt-4 text-mute max-w-sm">Team building, fiestas de empresa y formación. Cuidamos hasta el último detalle.</p>
         <address class="mt-6 not-italic text-mute leading-relaxed">
-          {SITE.street}, {SITE.postal} {SITE.city}<br />
           <a class="text-fg hover:text-[#7fd3ff]" href={SITE.phoneHref}>{SITE.phone}</a><br />
           <a class="text-fg hover:text-[#7fd3ff]" href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </address>
@@ -36,6 +35,6 @@ const year = new Date().getFullYear();
         </ul>
       </nav>
     </div>
-    <p class="mt-16 border-t border-white/10 py-6 text-center text-sm text-mute">© {year} Vórtice Eventos · Toledo · <a class="hover:text-fg underline" href="/privacidad">Privacidad</a></p>
+    <p class="mt-16 border-t border-white/10 py-6 text-center text-sm text-mute">© {year} Vórtice Eventos · <a class="hover:text-fg underline" href="/privacidad">Privacidad</a></p>
   </div>
 </footer>
