@@ -28,10 +28,10 @@ import { SITE } from '../data/site';
     <textarea name="mensaje" rows="4" class="field font-normal"></textarea>
   </label>
   <div class="flex flex-wrap gap-3 pt-1">
-    <button type="submit" class="btn btn-primary mag">Enviar por email</button>
+    <button type="submit" class="btn btn-primary mag">Enviar</button>
   </div>
   <p id="qerr" class="text-[#d9304f] text-sm font-bold" role="alert" hidden>Pon tu nombre y teléfono, por favor.</p>
-  <p class="text-sm text-mute">Respuesta en menos de 24 h. Presupuesto sin compromiso.</p>
+  <p class="text-sm text-mute">Respondemos en menos de 24 h.</p>
 </form>
 <script is:inline define:vars={{ email: SITE.email }}>
   var f = document.getElementById('qform'), err = document.getElementById('qerr');
@@ -41,7 +41,7 @@ import { SITE } from '../data/site';
     var d = Object.fromEntries(new FormData(f));
     if (!d.nombre || !d.telefono) { err.hidden = false; return; }
     err.hidden = true;
-    var msg = 'Hola Vórtice, soy ' + d.nombre + ' (' + d.telefono + '). Quiero presupuesto para: ' + d.tipo + '. Personas: ' + (d.personas || '-') + '. Fecha: ' + (d.fecha || '-') + '. ' + (d.mensaje || '');
-    location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Presupuesto evento: ' + d.tipo) + '&body=' + encodeURIComponent(msg);
+    var msg = 'Hola Vórtice, soy ' + d.nombre + ' (' + d.telefono + '). Me interesa: ' + d.tipo + '. Personas: ' + (d.personas || '-') + '. Fecha: ' + (d.fecha || '-') + '. ' + (d.mensaje || '');
+    location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Evento: ' + d.tipo) + '&body=' + encodeURIComponent(msg);
   });
 </script>

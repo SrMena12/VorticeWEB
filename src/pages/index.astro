@@ -5,7 +5,7 @@ import ContactForm from '../components/ContactForm.astro';
 import { SITE, SERVICES, ACCENT, PHOTO } from '../data/site';
 
 const faqs = [
-  { q: '¿Cuánto cuesta organizar un evento de empresa con Vórtice?', a: 'Depende del tipo de evento, el número de personas y el espacio. Preparamos un presupuesto a medida y sin compromiso, normalmente en menos de 24 horas.' },
+  { q: '¿Cuánto cuesta organizar un evento de empresa con Vórtice?', a: 'Depende del tipo de evento, el número de personas y el espacio. Cada propuesta es a medida: cuéntanos qué necesitáis y te respondemos en menos de 24 horas.' },
   { q: '¿Dónde se hacen los eventos?', a: 'En tus instalaciones, al aire libre o en nuestros espacios, Adventrix y Nueva Dehesa. Y si hace falta, vamos donde estéis.' },
   { q: '¿Para cuántas personas podéis organizar un evento?', a: 'Adaptamos cada propuesta al tamaño del grupo, desde un departamento pequeño hasta la plantilla completa con sus familias.' },
   { q: '¿Se puede combinar formación y team building?', a: 'Sí. Muchas empresas unen una sesión formativa con una dinámica de equipo en la misma jornada.' },
@@ -27,7 +27,7 @@ const espacios = [
 ];
 const steps = [
   ['01', 'Cuéntanos', 'Qué quieres organizar, cuántos sois y cuándo. Por teléfono, email o formulario.'],
-  ['02', 'Lo diseñamos', 'Propuesta y presupuesto a medida, sin compromiso, en menos de 24 horas.'],
+  ['02', 'Lo diseñamos', 'Una propuesta a medida en menos de 24 horas.'],
   ['03', 'Tu equipo disfruta', 'Montamos, dinamizamos y recogemos. Cuidamos hasta el último detalle.'],
 ];
 const channels = [
@@ -41,7 +41,7 @@ const channels = [
 ---
 <Base
   title="Vórtice Eventos | Eventos de empresa a medida"
-  description="Agencia de eventos para empresas: team building, fiestas de empresa y formación. Todo incluido. Presupuesto gratis en 24 h."
+  description="Agencia de eventos para empresas: team building, fiestas de empresa y formación. Todo incluido."
   schema={[faqSchema]}
 >
   <!-- HERO -->
@@ -58,14 +58,10 @@ const channels = [
         <p class="rise mt-7 text-lg md:text-xl text-mute max-w-xl" style="--delay:200ms">
           Lo organizamos todo para <strong class="text-fg"><span id="rot">{words[0]}</span></strong>. Vosotros solo disfrutáis.
         </p>
-        <div class="rise mt-9 flex flex-wrap gap-3" style="--delay:300ms">
-          <a href="#contacto" class="btn btn-primary mag text-lg">Pide presupuesto gratis →</a>
-          <a href={SITE.phoneHref} class="btn btn-ghost text-lg">Llamar {SITE.phone}</a>
-        </div>
-        <ul class="rise mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-mute" style="--delay:400ms">
+        <ul class="rise mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-mute" style="--delay:400ms">
           <li><span class="text-[color:var(--pt)]">✦</span> Todo incluido</li>
           <li><span class="text-[color:var(--pt)]">✦</span> Respuesta en 24 h</li>
-          <li><span class="text-[color:var(--pt)]">✦</span> Sin compromiso</li>
+          <li><span class="text-[color:var(--pt)]">✦</span> Monitores propios</li>
         </ul>
       </div>
 
@@ -126,7 +122,6 @@ const channels = [
         );
       })}
     </div>
-    <p class="reveal mt-8 text-center"><a href="#contacto" class="btn btn-primary">¿Tienes otra idea? Cuéntanosla →</a></p>
   </section>
 
   <!-- NUESTROS ESPACIOS -->
@@ -180,8 +175,8 @@ const channels = [
 
   <!-- CONTACTO -->
   <section id="contacto" class="mx-auto max-w-6xl px-5 pt-28 scroll-mt-24">
-    <p class="reveal inline-flex glass rounded-full px-4 py-1.5 text-sm font-bold text-[color:var(--pt)]">Presupuesto sin compromiso</p>
-    <h2 class="reveal mt-5 text-5xl md:text-7xl" style="--delay:80ms">¿Hablamos de tu <em>evento</em>?</h2>
+    <p class="reveal text-[color:var(--pt)] font-bold text-sm tracking-[0.2em] uppercase">Contacto</p>
+    <h2 class="reveal mt-3 text-5xl md:text-7xl" style="--delay:80ms">¿Hablamos de tu <em>evento</em>?</h2>
     <p class="reveal mt-4 text-xl text-mute max-w-xl" style="--delay:140ms">Elige cómo prefieres contactarnos. Respondemos en menos de 24 horas.</p>
 
     <ul class="mt-10 grid sm:grid-cols-3 gap-4">

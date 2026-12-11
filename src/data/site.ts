@@ -35,7 +35,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'fiestas-de-empresa-toledo', group: 'empresas', title: 'Fiestas de empresa', color: 'bg-pop text-white',
     short: 'Fiesta «todo incluido» para empleados y familias, en tus instalaciones o en nuestros espacios.',
-    points: ['Todo incluido: espacio, catering, animación y ambientación', 'Para empleados y familiares', 'En tus instalaciones o en espacios privilegiados', 'Presupuesto sin compromiso'],
+    points: ['Todo incluido: espacio, catering, animación y ambientación', 'Para empleados y familiares', 'En tus instalaciones o en espacios privilegiados'],
   },
   {
     slug: 'formacion-empresas-toledo', group: 'empresas', title: 'Formación', color: 'bg-mint text-ink',

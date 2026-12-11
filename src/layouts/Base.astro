@@ -73,12 +73,6 @@ const business = {
     <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <div class="fixed bottom-3 inset-x-3 z-40 md:hidden">
-      <div class="glass rounded-full p-1.5 grid grid-cols-2 gap-1.5 shadow-2xl">
-        <a href={SITE.phoneHref} class="btn btn-ghost !py-3 text-sm">Llamar</a>
-        <a href="/#contacto" class="btn btn-primary !py-3 text-sm">Presupuesto</a>
-      </div>
-    </div>
     <script is:inline>
       (function () {
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
