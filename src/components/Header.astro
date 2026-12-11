@@ -1,13 +1,10 @@
 ---
 import { SITE } from '../data/site';
-const path = Astro.url.pathname;
 const links = [
-  { href: '/#servicios', label: 'Servicios', match: '/servicios' },
-  { href: '/eventos', label: 'Eventos', match: '/eventos' },
-  { href: '/adventrix', label: 'Adventrix', match: '/adventrix' },
-  { href: '/nosotros', label: 'Nosotros', match: '/nosotros' },
-  { href: '/blog', label: 'Blog', match: '/blog' },
-  { href: '/contacto', label: 'Contacto', match: '/contacto' },
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#espacios', label: 'Espacios' },
+  { href: '/#como-trabajamos', label: 'Cómo trabajamos' },
+  { href: '/#contacto', label: 'Contacto' },
 ];
 ---
 <div id="progress" aria-hidden="true"></div>
@@ -20,10 +17,10 @@ const links = [
       <div class="links relative hidden md:flex items-center">
         <span class="nav-ind" aria-hidden="true"></span>
         {links.map((l) => (
-          <a data-nav href={l.href} class="nav-link" aria-current={path.startsWith(l.match) ? 'page' : undefined}>{l.label}</a>
+          <a data-nav href={l.href} class="nav-link">{l.label}</a>
         ))}
       </div>
-      <a href="/contacto" class="btn btn-primary mag !py-2.5 !px-5 text-sm ml-1">Presupuesto</a>
+      <a href="/#contacto" class="btn btn-primary mag !py-2.5 !px-5 text-sm ml-1">Presupuesto</a>
       <button id="burger" class="md:hidden grid place-items-center size-10 rounded-full bg-white/10 border-2 border-white/30" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menú">
         <span class="block w-4 h-0.5 bg-white rounded relative before:content-[''] before:absolute before:w-4 before:h-0.5 before:bg-white before:-top-1.5 after:content-[''] after:absolute after:w-4 after:h-0.5 after:bg-white after:top-1.5"></span>
       </button>

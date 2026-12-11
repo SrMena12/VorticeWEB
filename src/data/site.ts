@@ -11,11 +11,13 @@ export const SITE = {
   instagram: 'https://www.instagram.com/vortice_eventos/',
   facebook: 'https://www.facebook.com/profile.php?id=100076174573601',
   adventrix: 'https://www.adventrix.es/',
+  // PENDIENTE: web de Nueva Dehesa (la pasa el cliente)
+  nuevaDehesa: '#',
 };
 
 export type Service = {
   slug: string;
-  group: 'empresas' | 'privados' | 'ayuntamientos';
+  group: 'empresas';
   title: string;
   short: string;
   h1: string;
@@ -30,17 +32,7 @@ export const ACCENT: Record<string, [string, string]> = {
   'team-building-toledo': ['#0a7bb0', '#2f6fe0'],
   'fiestas-de-empresa-toledo': ['#e08a00', '#ffc933'],
   'formacion-empresas-toledo': ['#0f9f93', '#3ee0d0'],
-  'despedidas-de-soltero-toledo': ['#e0523f', '#ff8a6b'],
-  'celebraciones-toledo': ['#2f6fe0', '#0a7bb0'],
-  'fiestas-tematicas-toledo': ['#0a7bb0', '#0f9f93'],
-  'escape-y-justas-medievales-ayuntamientos': ['#0f9f93', '#0a7bb0'],
 };
-
-export const GROUPS = {
-  empresas: { label: 'Para empresas', blurb: 'Equipos que se cohesionan, empleados que se divierten.' },
-  privados: { label: 'Eventos privados', blurb: 'Tú lo sueñas, nosotros lo hacemos realidad.' },
-  ayuntamientos: { label: 'Ayuntamientos', blurb: 'Dinamización cultural y festiva para tu municipio.' },
-} as const;
 
 export const SERVICES: Service[] = [
   {
@@ -70,50 +62,10 @@ export const SERVICES: Service[] = [
     intro: 'Formadores con amplia experiencia en habilidades de empleados. Cuéntanos tus necesidades y nos encargamos de todo.',
     points: ['Gestión del estrés', 'Inteligencia emocional', 'Motivación y trabajo en equipo', 'Formato a medida, presencial en tu empresa'],
   },
-  {
-    slug: 'despedidas-de-soltero-toledo', group: 'privados', title: 'Despedidas', color: 'bg-sun text-ink',
-    short: 'Despedidas de soltero/a con actividades, barra libre, comida y aperitivos.',
-    h1: 'Despedidas de soltero y soltera en Toledo',
-    metaTitle: 'Despedidas de soltero y soltera en Toledo | Vórtice Eventos',
-    metaDesc: 'Despedidas de soltero y soltera en Toledo con actividades divertidas, barra libre, comida y aperitivos. Pide tu presupuesto.',
-    intro: 'Una despedida que no se olvida: actividades, juegos y fiesta con todo organizado.',
-    points: ['Actividades divertidas para el grupo', 'Barra libre, comida y aperitivos', 'Organización completa', 'Para soltero, soltera o ambos'],
-  },
-  {
-    slug: 'celebraciones-toledo', group: 'privados', title: 'Celebraciones', color: 'bg-pop text-white',
-    short: 'Cumpleaños, aniversarios y reuniones con amigos y familia, todo incluido.',
-    h1: 'Celebraciones y eventos privados en Toledo',
-    metaTitle: 'Celebraciones y fiestas privadas en Toledo | Vórtice Eventos',
-    metaDesc: 'Organizamos celebraciones privadas en Toledo para amigos y familia: cumpleaños, aniversarios y reuniones, todo incluido.',
-    intro: 'Cumpleaños, aniversarios, reencuentros. Tú pones las ganas, nosotros todo lo demás.',
-    points: ['Evento «todo incluido»', 'Espacios privilegiados en Toledo', 'Cuidamos hasta el último detalle', 'Presupuesto sin compromiso'],
-  },
-  {
-    slug: 'fiestas-tematicas-toledo', group: 'privados', title: 'Fiestas temáticas', color: 'bg-volt text-white',
-    short: 'Fiestas tematizadas con todos los detalles. Tú propones, nosotros lo hacemos.',
-    h1: 'Fiestas temáticas en Toledo',
-    metaTitle: 'Fiestas temáticas en Toledo | Vórtice Eventos',
-    metaDesc: 'Fiestas temáticas en Toledo con decoración, ambientación y animación. Tú lanzas la idea y nosotros nos encargamos del resto.',
-    intro: 'Medieval, años 80, casino, lo que se te ocurra: ambientamos y animamos la fiesta temática de tus sueños.',
-    points: ['Decoración y ambientación completa', 'Animación y juegos', 'Tú propones el tema', 'Producción llave en mano'],
-  },
-  {
-    slug: 'escape-y-justas-medievales-ayuntamientos', group: 'ayuntamientos', title: 'Escape y Justas Medievales', color: 'bg-mint text-ink',
-    short: 'Gamificación para conocer la historia del pueblo y justas medievales para todos los públicos.',
-    h1: 'Escape urbano y justas medievales para ayuntamientos',
-    metaTitle: 'Eventos para ayuntamientos: escape y justas | Vórtice',
-    metaDesc: 'Eventos para ayuntamientos en Toledo y Castilla-La Mancha: escape urbano, justas medievales y club de lectura. Dinamización cultural y festiva.',
-    intro: 'Convertimos tu localidad en un escenario: juegos de escape que cuentan su historia y justas medievales para todos los públicos.',
-    points: ['Escape urbano con la historia local', 'Justas medievales con juegos de todo tipo', 'Club de lectura dinamizado', 'Aptos para todos los públicos'],
-  },
 ];
 
 export const PHOTO: Record<string, { src: string; alt: string; pos?: string }> = {
   'team-building-toledo': { src: '/img/serv-team-building-toledo.webp', alt: 'Compañeros de trabajo jugando en equipo al aire libre en una actividad de team building' },
   'fiestas-de-empresa-toledo': { src: '/img/serv-fiestas-de-empresa-toledo.webp', alt: 'Empleados brindando en una fiesta de empresa', pos: 'center 30%' },
   'formacion-empresas-toledo': { src: '/img/serv-formacion-empresas-toledo.webp', alt: 'Grupo de profesionales participando en una sesión de formación' },
-  'despedidas-de-soltero-toledo': { src: '/img/serv-despedidas-de-soltero-toledo.webp', alt: 'Grupo de amigas celebrando una despedida de soltera' },
-  'celebraciones-toledo': { src: '/img/serv-celebraciones-toledo.webp', alt: 'Amigos celebrando un cumpleaños con gorros y globos' },
-  'fiestas-tematicas-toledo': { src: '/img/serv-fiestas-tematicas-toledo.webp', alt: 'Grupo de personas con disfraces en una fiesta temática' },
-  'escape-y-justas-medievales-ayuntamientos': { src: '/img/evento-calle.webp', alt: 'Dinamización con juegos en la calle de un municipio de Toledo' },
 };

@@ -1,33 +1,14 @@
 ---
 import Pic from '../components/Pic.astro';
-export const prerender = false;
 import Base from '../layouts/Base.astro';
-import { SITE, SERVICES, GROUPS, ACCENT, PHOTO } from '../data/site';
-import { AREAS } from '../data/seo';
-import { POSTS } from '../data/blog';
-import EventCard from '../components/EventCard.astro';
-import { listUpcomingEvents, listPostsPublic } from '../lib/queries';
-import { readingMinutes, type EventRow } from '../lib/util';
-import CtaBand from '../components/CtaBand.astro';
-
-// Datos dinámicos (base de datos). Si falla, la portada se sirve igual sin ellos.
-let upcoming: EventRow[] = [];
-let latest = POSTS.map((p) => ({ slug: p.slug, title: p.title, readMin: p.readMin }));
-try {
-  upcoming = (await listUpcomingEvents(3));
-  const db = await listPostsPublic();
-  if (db.length) latest = db.slice(0, 3).map((p) => ({ slug: p.slug, title: p.title, readMin: readingMinutes(p.content) }));
-} catch (e) {
-  console.error('home', e);
-}
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+import ContactForm from '../components/ContactForm.astro';
+import { SITE, SERVICES, ACCENT, PHOTO } from '../data/site';
 
 const faqs = [
-  { q: '¿Cuánto cuesta organizar un evento con Vórtice?', a: 'Depende del tipo de evento, el número de personas y el espacio. Preparamos un presupuesto a medida y sin compromiso, normalmente en menos de 24 horas.' },
-  { q: '¿Organizáis eventos de empresa en Toledo?', a: 'Sí. Team building, fiestas de empresa y formación en habilidades, en tus instalaciones o en espacios privilegiados de Toledo y provincia.' },
-  { q: '¿Trabajáis con ayuntamientos?', a: 'Sí: escape urbano con la historia de la localidad, justas medievales y dinamización de clubes de lectura.' },
-  { q: '¿Qué es Adventrix y qué relación tiene con Vórtice?', a: 'Adventrix es un parque de ocio y aventura en Toledo. Vórtice colabora con ellos aportando monitores y gestionando los grupos de colegios y celebraciones.' },
-  { q: '¿Podéis organizar una despedida de soltero o soltera en Toledo?', a: 'Claro. Actividades, barra libre, comida y aperitivos, con todo organizado para que solo disfrutéis.' },
+  { q: '¿Cuánto cuesta organizar un evento de empresa con Vórtice?', a: 'Depende del tipo de evento, el número de personas y el espacio. Preparamos un presupuesto a medida y sin compromiso, normalmente en menos de 24 horas.' },
+  { q: '¿Dónde se hacen los eventos?', a: 'En tus instalaciones, al aire libre o en nuestros espacios, Adventrix y Nueva Dehesa, en Toledo y provincia.' },
+  { q: '¿Para cuántas personas podéis organizar un evento?', a: 'Adaptamos cada propuesta al tamaño del grupo, desde un departamento pequeño hasta la plantilla completa con sus familias.' },
+  { q: '¿Se puede combinar formación y team building?', a: 'Sí. Muchas empresas unen una sesión formativa con una dinámica de equipo en la misma jornada.' },
 ];
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -35,23 +16,34 @@ const faqSchema = {
 };
 const clientes = [
   { n: 'Laboratorios Valquer', f: 'valquer', w: 449, h: 160 },
-  { n: 'Ayuntamiento de Toledo', f: 'ayto-toledo', w: 154, h: 160 },
   { n: 'Puy du Fou España', f: 'puy-du-fou', w: 453, h: 160 },
-  { n: 'Ayuntamiento de Olías del Rey', f: 'ayto-olias', w: 171, h: 75 },
-  { n: 'Ayuntamiento de Villaseca de la Sagra', f: 'ayto-villaseca', w: 525, h: 142 },
-  { n: 'Ayuntamiento de Magán', f: 'ayto-magan', w: 328, h: 127 },
   { n: 'Eurocaja Rural', f: 'eurocaja-rural', w: 417, h: 160 },
 ];
-const words = ['empresas', 'despedidas', 'celebraciones', 'ayuntamientos', 'equipos'];
+const words = ['tu empresa', 'tu equipo', 'tu plantilla', 'tu departamento'];
+const espacios = [
+  { n: 'Adventrix', d: 'Parque de ocio al aire libre en Toledo: multiaventura, tirolinas, piscina y gymkhanas para equipos.', href: SITE.adventrix, img: '/img/adv-aerea.webp', alt: 'Vista aérea del parque Adventrix en Toledo', logo: '/img/adv-logo.png', bg: '#0a7bb0', acc: '#ff89ae' },
+  // PENDIENTE: foto y logo reales de Nueva Dehesa
+  { n: 'Nueva Dehesa', d: 'Un espacio singular en plena naturaleza para jornadas de empresa, comidas y celebraciones corporativas.', href: SITE.nuevaDehesa, img: '/img/hero-evento.webp', alt: 'Espacio Nueva Dehesa preparado para un evento de empresa', logo: '', bg: '#0d2f4a', acc: '#ffc933' },
+];
 const steps = [
-  ['01', 'Cuéntanos', 'Qué quieres celebrar, cuántos sois y cuándo. Por teléfono, WhatsApp o formulario.'],
+  ['01', 'Cuéntanos', 'Qué quieres organizar, cuántos sois y cuándo. Por teléfono, WhatsApp o formulario.'],
   ['02', 'Lo diseñamos', 'Propuesta y presupuesto a medida, sin compromiso, en menos de 24 horas.'],
-  ['03', 'Tú disfrutas', 'Montamos, animamos y recogemos. Cuidamos hasta el último detalle.'],
+  ['03', 'Tu equipo disfruta', 'Montamos, dinamizamos y recogemos. Cuidamos hasta el último detalle.'],
+];
+const channels = [
+  { t: 'Llámanos', v: SITE.phone, h: SITE.phoneHref, cls: 'bg-[#0a7bb0] text-white', sh: '#076f9a',
+    icon: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z' },
+  { t: 'WhatsApp', v: 'Escríbenos ahora', h: SITE.whatsapp, cls: 'bg-[#ffc933] text-[#0d2f4a]', sh: '#d99e00',
+    icon: 'M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-3.2-.8a10.9 10.9 0 0 1-4.1-3.6c-.7-1-1.2-2-1.2-3s.5-1.5.7-1.7c.2-.2.4-.3.6-.3h.4c.1 0 .3 0 .5.4l.7 1.7c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.4.7 1 1.4 1.7 1.9.7.5 1.3.8 1.6.9.3.1.5.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.3.1.2.1.7-.1 1.3z' },
+  { t: 'Email', v: SITE.email, h: `mailto:${SITE.email}`, cls: 'bg-[#0d2f4a] text-white', sh: '#061a2b',
+    icon: 'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.5 7v.1L12 13l7.5-5.9V7z' },
+  { t: 'Instagram', v: '@vortice_eventos', h: SITE.instagram, cls: 'bg-white text-[#0d2f4a] border-2 border-[#cfe9f7]', sh: '#cfe9f7',
+    icon: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.2-1.7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z' },
 ];
 ---
 <Base
-  title="Eventos en Toledo: empresas, despedidas y fiestas | Vórtice"
-  description="Agencia de eventos en Toledo: team building, fiestas de empresa, despedidas, celebraciones y ayuntamientos. Todo incluido. Presupuesto gratis."
+  title="Eventos de empresa en Toledo: team building y fiestas | Vórtice"
+  description="Agencia de eventos para empresas en Toledo: team building, fiestas de empresa y formación. Todo incluido. Presupuesto gratis en 24 h."
   schema={[faqSchema]}
 >
   <!-- HERO -->
@@ -60,16 +52,16 @@ const steps = [
     <div class="relative z-10 mx-auto max-w-6xl px-5 w-full grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7">
         <p class="rise inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-sm font-semibold">
-          <span class="size-2 rounded-full bg-[color:var(--acc)]"></span> Agencia de eventos en Toledo
+          <span class="size-2 rounded-full bg-[color:var(--acc)]"></span> Eventos de empresa en Toledo
         </p>
         <h1 class="rise mt-6 text-[clamp(3rem,6.6vw,6rem)] leading-[0.95]" style="--delay:100ms">
-          Eventos en Toledo que <em>nadie olvida.</em>
+          Eventos de empresa que <em>nadie olvida.</em>
         </h1>
         <p class="rise mt-7 text-lg md:text-xl text-mute max-w-xl" style="--delay:200ms">
-          Lo organizamos todo para <strong class="text-fg"><span id="rot">{words[0]}</span></strong>. Tú solo disfrutas.
+          Lo organizamos todo para <strong class="text-fg"><span id="rot">{words[0]}</span></strong>. Vosotros solo disfrutáis.
         </p>
         <div class="rise mt-9 flex flex-wrap gap-3" style="--delay:300ms">
-          <a href="/contacto" class="btn btn-primary mag text-lg">Pide presupuesto gratis →</a>
+          <a href="#contacto" class="btn btn-primary mag text-lg">Pide presupuesto gratis →</a>
           <a href={SITE.whatsapp} class="btn btn-ghost text-lg">WhatsApp</a>
         </div>
         <ul class="rise mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-mute" style="--delay:400ms">
@@ -84,12 +76,12 @@ const steps = [
           <div class="shot aspect-[3/4]" style="--a:#2f8cff; --b:#19b5ff"><Pic src="/img/serv-team-building-toledo.webp" alt="" width="1400" height="933" loading="eager" decoding="async" style="object-position:30% 50%" /><span class="absolute left-3 bottom-3 rounded-full bg-black/45 backdrop-blur px-3 py-1">Team building</span></div>
         </div>
         <div class="float-card absolute right-0 top-[18%] w-[48%]" style="--d:-26; --r:5deg">
-          <div class="shot aspect-square" style="--a:#8fdcff; --b:#19b5ff"><Pic src="/img/serv-despedidas-de-soltero-toledo.webp" alt="" width="1400" height="788" loading="eager" decoding="async" /><span class="absolute left-3 bottom-3 rounded-full bg-black/45 backdrop-blur px-3 py-1">Despedidas</span></div>
+          <div class="shot aspect-square" style="--a:#8fdcff; --b:#19b5ff"><Pic src="/img/serv-fiestas-de-empresa-toledo.webp" alt="" width="1400" height="933" loading="eager" decoding="async" style="object-position:center 30%" /><span class="absolute left-3 bottom-3 rounded-full bg-black/45 backdrop-blur px-3 py-1">Fiestas de empresa</span></div>
         </div>
         <div class="float-card absolute left-[22%] bottom-0 w-[50%]" style="--d:12; --r:2deg">
           <div class="shot aspect-[4/3]" style="--a:#3ee0d0; --b:#2f8cff">
-            <Pic src="/img/evento-calle.webp" alt="" width="1600" height="693" loading="eager" decoding="async" />
-            <span class="absolute left-3 bottom-3 rounded-full bg-black/45 backdrop-blur px-3 py-1">Ayuntamientos</span>
+            <Pic src="/img/serv-formacion-empresas-toledo.webp" alt="" width="1400" height="933" loading="eager" decoding="async" />
+            <span class="absolute left-3 bottom-3 rounded-full bg-black/45 backdrop-blur px-3 py-1">Formación</span>
           </div>
         </div>
         <div class="float-card absolute -left-2 bottom-[28%]" style="--d:-34">
@@ -105,101 +97,63 @@ const steps = [
     <ul class="sr-only">{clientes.map((c) => <li>{c.n}</li>)}</ul>
     <div class="logos-mask" aria-hidden="true">
       <div class="marquee">
-        {[...clientes, ...clientes].map((c) => (
+        {[...clientes, ...clientes, ...clientes, ...clientes].map((c) => (
           <div class="logo-pill"><img src={`/img/clientes/${c.f}.webp`} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" /></div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- PROXIMOS EVENTOS -->
-  {upcoming.length > 0 && (
-    <section class="mx-auto max-w-6xl px-5 pt-24" id="eventos">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="reveal text-sm font-extrabold tracking-[0.18em] uppercase text-[color:var(--pt)]">Apúntate</p>
-          <h2 class="reveal mt-2 text-4xl md:text-5xl">Próximos <em>eventos</em></h2>
-        </div>
-        <a href="/eventos" class="reveal font-bold text-[color:var(--pt)] underline underline-offset-4">Ver todos →</a>
-      </div>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {upcoming.map((e) => <EventCard e={e} />)}
-      </div>
-    </section>
-  )}
-
   <!-- SERVICIOS -->
   <section id="servicios" class="mx-auto max-w-6xl px-5 pt-28 scroll-mt-24">
     <p class="reveal text-[color:var(--pt)] font-bold text-sm tracking-[0.2em] uppercase">Servicios</p>
-    <h2 class="reveal mt-3 text-5xl md:text-7xl max-w-3xl" style="--delay:80ms">¿Qué quieres <em>celebrar?</em></h2>
-    <div class="reveal mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar servicios" style="--delay:140ms">
-      <button class="chip" data-filter="all" aria-pressed="true">Todos</button>
-      {Object.entries(GROUPS).map(([k, g]) => <button class="chip" data-filter={k} aria-pressed="false">{g.label}</button>)}
-    </div>
-
-    <div id="grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 auto-rows-fr">
+    <h2 class="reveal mt-3 text-5xl md:text-7xl max-w-3xl" style="--delay:80ms">Lo que hacemos <em>por tu equipo</em></h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
       {SERVICES.map((s, i) => {
         const [a, b] = ACCENT[s.slug];
         const ph = PHOTO[s.slug];
-        const big = i === 0 || i === 3;
         return (
-          <a href={`/servicios/${s.slug}`} data-group={s.group} class={`spot reveal group flex flex-col ${big ? 'lg:col-span-4' : 'lg:col-span-2'}`} style={`--a:${a}; --b:${b}; --delay:${(i % 3) * 90}ms`}>
+          <article class="spot reveal flex flex-col" style={`--a:${a}; --b:${b}; --delay:${i * 90}ms`}>
             <div class="overflow-hidden h-44 md:h-52 shrink-0">
-              <Pic src={ph.src} alt={ph.alt} width="1400" height="933" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" style={ph.pos ? `object-position:${ph.pos}` : undefined} />
+              <Pic src={ph.src} alt={ph.alt} width="1400" height="933" loading="lazy" decoding="async" class="size-full object-cover" style={ph.pos ? `object-position:${ph.pos}` : undefined} />
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <span class="text-xs font-extrabold tracking-[0.18em] uppercase" style={`color:${a}`}>{GROUPS[s.group].label}</span>
-              <h3 class="mt-2 text-3xl md:text-4xl">{s.title}</h3>
-              <p class="mt-3 text-mute max-w-md">{s.short}</p>
-              <span class="mt-auto pt-5 inline-flex items-center gap-2 font-bold">Ver más <span class="grid place-items-center size-8 rounded-full text-white transition-transform group-hover:translate-x-1" style={`background:linear-gradient(135deg,${a},${b})`}>→</span></span>
+              <h3 class="text-3xl md:text-4xl">{s.title}</h3>
+              <p class="mt-3 text-mute">{s.short}</p>
+              <ul class="mt-4 grid gap-1.5 text-sm font-semibold">
+                {s.points.map((p) => <li class="flex gap-2"><span style={`color:${a}`}>✦</span>{p}</li>)}
+              </ul>
             </div>
-          </a>
+          </article>
         );
       })}
     </div>
-    <p class="reveal mt-8 text-center"><a href="/contacto" class="btn btn-primary">¿No ves lo que buscas? Cuéntanos tu idea →</a></p>
+    <p class="reveal mt-8 text-center"><a href="#contacto" class="btn btn-primary">¿Tienes otra idea? Cuéntanosla →</a></p>
   </section>
 
-  <!-- ADVENTRIX -->
-  <section class="mx-auto max-w-6xl px-5 pt-28">
-    <div class="reveal relative overflow-hidden rounded-[2.5rem] text-white grid md:grid-cols-2" style="background:#0a7bb0; border-bottom:14px solid #ff89ae">
-      <div class="p-8 md:p-14 flex flex-col justify-center">
-        <img src="/img/adv-logo.png" alt="Logotipo de Adventrix" width="96" height="96" class="size-20 rounded-2xl mb-6" loading="lazy" />
-        <p class="font-bold text-sm tracking-[0.2em] uppercase text-white/85">Colaboramos con</p>
-        <h2 class="mt-2 text-6xl md:text-7xl" style="font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-0.01em;-webkit-text-stroke:0">Adventrix</h2>
-        <p class="mt-5 text-lg max-w-md text-white/95">Tu parque de ocio al aire libre en Toledo: multiaventura, tirolinas, piscina, gymkhanas y programas para colegios. Nosotros ponemos los monitores y gestionamos los grupos.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/adventrix" class="btn mag bg-[#ff89ae] text-white" style="box-shadow:0 8px 0 -3px #d9577f">Descubre Adventrix →</a>
-          <a href={SITE.adventrix} rel="noopener" class="btn bg-white text-[#0a77a8]">adventrix.es ↗</a>
-        </div>
-      </div>
-      <div class="relative min-h-72 md:min-h-full">
-        <Pic src="/img/adv-aerea.webp" alt="Vista aérea del parque Adventrix en Toledo" class="absolute inset-0 size-full object-cover" width="1400" height="788" loading="lazy" decoding="async" />
-      </div>
+  <!-- NUESTROS ESPACIOS -->
+  <section id="espacios" class="mx-auto max-w-6xl px-5 pt-28 scroll-mt-24">
+    <p class="reveal text-[color:var(--pt)] font-bold text-sm tracking-[0.2em] uppercase">Dónde</p>
+    <h2 class="reveal mt-3 text-5xl md:text-7xl" style="--delay:80ms">Nuestros <em>espacios</em></h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {espacios.map((e, i) => (
+        <a href={e.href} target="_blank" rel="noopener" class="reveal group relative overflow-hidden rounded-[2.5rem] text-white flex flex-col" style={`background:${e.bg}; border-bottom:14px solid ${e.acc}; --delay:${i * 120}ms`}>
+          <div class="relative h-56 md:h-72 overflow-hidden">
+            <Pic src={e.img} alt={e.alt} width="1400" height="788" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+          <div class="p-8 md:p-10 flex flex-col flex-1">
+            {e.logo && <img src={e.logo} alt="" width="96" height="96" class="size-14 rounded-xl mb-4" loading="lazy" />}
+            <h3 class="text-5xl md:text-6xl" style="font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:-0.01em;-webkit-text-stroke:0">{e.n}</h3>
+            <p class="mt-4 text-lg text-white/95 max-w-md">{e.d}</p>
+            <span class="mt-auto pt-6 inline-flex items-center gap-2 font-bold">Visitar su web <span class="grid place-items-center size-8 rounded-full transition-transform group-hover:translate-x-1" style={`background:${e.acc}; color:${e.bg}`}>↗</span></span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
-  <!-- TOLEDO (SEO local) -->
-  <section class="mx-auto max-w-6xl px-5 pt-28 grid gap-10 lg:grid-cols-2 items-center">
-    <div class="reveal shot aspect-[4/3]" style="--a:#0a7bb0; --b:#19b5ff">
-      <Pic src="/img/toledo-alcazar.webp" alt="Vista panorámica de Toledo con el Alcázar, donde Vórtice Eventos organiza eventos" width="1400" height="927" loading="lazy" decoding="async" />
-    </div>
-    <div>
-      <p class="reveal text-[color:var(--pt)] font-bold text-sm tracking-[0.2em] uppercase">Agencia de eventos en Toledo</p>
-      <h2 class="reveal mt-3 text-4xl md:text-6xl" style="--delay:80ms">Tu agencia de eventos <em>en Toledo</em></h2>
-      <p class="reveal mt-5 text-lg text-mute" style="--delay:140ms">Somos de aquí. Organizamos eventos de empresa, despedidas, celebraciones privadas y propuestas para ayuntamientos en Toledo capital y en toda la provincia: conocemos los espacios, los proveedores y lo que funciona.</p>
-      <ul class="reveal mt-6 flex flex-wrap gap-2" style="--delay:200ms">
-        {AREAS.map((a) => <li class="glass rounded-full px-4 py-1.5 text-sm font-semibold">{a}</li>)}
-      </ul>
-      <div class="reveal mt-8 flex flex-wrap gap-3" style="--delay:260ms">
-        <a href="/contacto" class="btn btn-primary">Pedir presupuesto →</a>
-        <a href={SITE.phoneHref} class="btn btn-ghost">Llamar {SITE.phone}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESO -->
-  <section class="mx-auto max-w-6xl px-5 pt-28">
+  <!-- CÓMO TRABAJAMOS -->
+  <section id="como-trabajamos" class="mx-auto max-w-6xl px-5 pt-28 scroll-mt-24">
     <p class="reveal text-[color:var(--pt)] font-bold text-sm tracking-[0.2em] uppercase">Cómo trabajamos</p>
     <h2 class="reveal mt-3 text-5xl md:text-7xl" style="--delay:80ms">Así de <em>fácil.</em></h2>
     <ol class="mt-12 grid gap-4 md:grid-cols-3">
@@ -211,14 +165,6 @@ const steps = [
         </li>
       ))}
     </ol>
-  </section>
-
-  <!-- CLIENTES -->
-  <section class="mx-auto max-w-6xl px-5 pt-28">
-    <p class="reveal text-mute font-semibold">Confían en nosotros</p>
-    <ul class="reveal mt-5 flex flex-wrap gap-3 font-semibold">
-      {['Ayuntamiento de Toledo', 'Ayuntamiento de Olías del Rey', 'Ayuntamiento de Villaseca', 'Fundación Eurocaja Rural', 'AgioGlobal'].map((c) => <li class="glass rounded-full px-5 py-2.5">{c}</li>)}
-    </ul>
   </section>
 
   <!-- FAQ -->
@@ -234,27 +180,49 @@ const steps = [
     </div>
   </section>
 
-  <!-- BLOG -->
-  <section class="mx-auto max-w-6xl px-5 pt-28">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 class="reveal text-4xl md:text-5xl">Ideas para tu <em>evento</em></h2>
-      <a href="/blog" class="reveal font-bold text-[color:var(--pt)] underline underline-offset-4">Ver todos los artículos →</a>
-    </div>
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
-      {latest.map((p, i) => (
-        <a href={`/blog/${p.slug}`} class="spot reveal p-6 flex flex-col min-h-48" style={`--delay:${i * 80}ms`}>
-          <span class="text-xs font-extrabold tracking-[0.18em] uppercase text-[color:var(--pt)]">{p.readMin} min de lectura</span>
-          <h3 class="mt-2 text-2xl">{p.title}</h3>
-          <span class="mt-auto pt-4 font-bold">Leer →</span>
-        </a>
+  <!-- CONTACTO -->
+  <section id="contacto" class="mx-auto max-w-6xl px-5 pt-28 scroll-mt-24">
+    <p class="reveal inline-flex glass rounded-full px-4 py-1.5 text-sm font-bold text-[color:var(--pt)]">Presupuesto sin compromiso</p>
+    <h2 class="reveal mt-5 text-5xl md:text-7xl" style="--delay:80ms">¿Hablamos de tu <em>evento</em>?</h2>
+    <p class="reveal mt-4 text-xl text-mute max-w-xl" style="--delay:140ms">Elige cómo prefieres contactarnos. Respondemos en menos de 24 horas.</p>
+
+    <ul class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {channels.map((c, i) => (
+        <li class="reveal" style={`--delay:${i * 80}ms`}>
+          <a href={c.h} rel="noopener" class={`group block rounded-[1.75rem] p-5 md:p-7 h-full transition-transform hover:translate-y-[3px] ${c.cls}`} style={`box-shadow:0 10px 0 -3px ${c.sh}`}>
+            <svg viewBox="0 0 24 24" class="size-9 md:size-11" fill="currentColor" aria-hidden="true"><path d={c.icon} /></svg>
+            <span class="mt-4 block font-display text-2xl md:text-3xl">{c.t}</span>
+            <span class="mt-1 block text-sm md:text-base font-semibold break-words">{c.v}</span>
+          </a>
+        </li>
       ))}
+    </ul>
+
+    <div class="mt-16 grid gap-8 lg:grid-cols-5 items-start">
+      <div class="lg:col-span-3">
+        <h3 class="reveal text-4xl md:text-5xl">Cuéntanos tu <em>idea</em></h3>
+        <p class="reveal mt-3 text-mute" style="--delay:80ms">Rellena lo que sepas, con eso ya empezamos a prepararte una propuesta.</p>
+        <div class="reveal mt-7" style="--delay:140ms"><ContactForm /></div>
+      </div>
+      <aside class="lg:col-span-2 grid gap-5 lg:mt-20">
+        <div class="reveal spot p-6">
+          <p class="text-xs font-extrabold tracking-[0.18em] uppercase text-[color:var(--pt)]">Dónde estamos</p>
+          <p class="mt-1 font-display text-2xl">{SITE.street}</p>
+          <p class="text-mute">{SITE.postal} {SITE.city}</p>
+        </div>
+        <ol class="reveal grid gap-3" style="--delay:80ms">
+          {steps.map(([n, t, d]) => (
+            <li class="glass rounded-2xl p-4 flex gap-4 items-center">
+              <span class="grid place-items-center size-10 shrink-0 rounded-full bg-[color:var(--acc)] text-[color:var(--acc-on)] font-display text-xl">{Number(n)}</span>
+              <span><strong class="block">{t}</strong><span class="text-sm text-mute">{d}</span></span>
+            </li>
+          ))}
+        </ol>
+      </aside>
     </div>
   </section>
 
-  <CtaBand title="Tu evento, a medida." />
-
   <script is:inline define:vars={{ words }}>
-    // rotating word
     (function () {
       var el = document.getElementById('rot'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var i = 0;
@@ -262,21 +230,6 @@ const steps = [
         el.classList.add('out');
         setTimeout(function () { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove('out'); }, 350);
       }, 2400);
-    })();
-    // filter
-    (function () {
-      var chips = document.querySelectorAll('[data-filter]'), cards = document.querySelectorAll('#grid [data-group]');
-      chips.forEach(function (c) {
-        c.addEventListener('click', function () {
-          chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-          var f = c.dataset.filter;
-          cards.forEach(function (card) {
-            var show = f === 'all' || card.dataset.group === f;
-            card.hidden = !show;
-            if (show) { card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); }
-          });
-        });
-      });
     })();
   </script>
 </Base>

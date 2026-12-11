@@ -24,14 +24,14 @@ const business = {
   '@id': `${SITE.url}/#empresa`,
   name: SITE.name,
   alternateName: 'Eventos Vórtice',
-  description: 'Agencia de eventos en Toledo: team building, fiestas de empresa, despedidas, celebraciones y eventos para ayuntamientos.',
+  description: 'Agencia de eventos para empresas en Toledo: team building, fiestas de empresa y formación.',
   url: SITE.url,
   logo: `${SITE.url}/img/logo-vortice.png`,
   image: ogImage,
   telephone: '+34696035857',
   email: SITE.email,
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Calle Alegría 48, 45008 Toledo')}`,
-  knowsAbout: ['Team building', 'Fiestas de empresa', 'Despedidas de soltero', 'Eventos para ayuntamientos', 'Formación en habilidades'],
+  knowsAbout: ['Team building', 'Fiestas de empresa', 'Formación en habilidades'],
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.street,
@@ -59,7 +59,6 @@ const business = {
     <meta name="theme-color" content={'#ffffff'} />
     <meta name="robots" content={noindex || isStaging ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
     {gsc && <meta name="google-site-verification" content={gsc} />}
-    <link rel="alternate" type="application/rss+xml" title="Blog de Vórtice Eventos" href="/rss.xml" />
     <meta name="geo.region" content="ES-CM" />
     <meta name="geo.placename" content="Toledo" />
     <meta property="og:type" content={ogType} />
@@ -99,16 +98,6 @@ const business = {
         <a href={SITE.whatsapp} class="btn btn-primary !py-3 text-sm">WhatsApp</a>
       </div>
     </div>
-    <script is:inline>
-      // Visitas sin cookies ni datos personales (ver /api/v)
-      (function () {
-        try {
-          if (navigator.doNotTrack === '1' || location.pathname.indexOf('/admin') === 0) return;
-          var d = JSON.stringify({ p: location.pathname, r: document.referrer, u: location.search });
-          if (navigator.sendBeacon) navigator.sendBeacon('/api/v', d); else fetch('/api/v', { method: 'POST', body: d, keepalive: true });
-        } catch (e) {}
-      })();
-    </script>
     <script is:inline>
       (function () {
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
