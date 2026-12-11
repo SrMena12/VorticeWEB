@@ -67,8 +67,32 @@ const business = {
     <script type="application/ld+json" set:html={JSON.stringify(website)} />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <!-- Acceso con contraseña mientras la revisa el cliente (solo se guarda el hash). Quitar al publicar. -->
+    <style>html.locked body > :not(#gate) { display: none !important; } #gate { display: none; } html.locked #gate { display: grid; }</style>
+    <script is:inline>
+      (function () { if (localStorage.getItem('vx-ok') !== 'ede5e18e2e15fd73ec90fd7c239a57d3c6cdaab8e9ef3a5475084aa27fb3e3ad') document.documentElement.classList.add('locked'); })();
+    </script>
   </head>
   <body>
+    <div id="gate" class="fixed inset-0 z-[100] place-items-center bg-[#d8f0fc] px-5">
+      <form id="gform" class="glass rounded-[2rem] p-8 w-full max-w-sm grid gap-4 text-center">
+        <img src="/img/logo-vortice.png" alt="Vórtice Eventos" class="h-14 w-auto mx-auto" />
+        <label class="grid gap-1.5 text-sm font-bold text-left">Contraseña
+          <input id="gpass" type="password" autocomplete="current-password" class="field font-normal" autofocus />
+        </label>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <p id="gerr" class="text-[#d9304f] text-sm font-bold" hidden>Contraseña incorrecta</p>
+      </form>
+    </div>
+    <script is:inline>
+      document.getElementById('gform').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(document.getElementById('gpass').value));
+        var h = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (h === 'ede5e18e2e15fd73ec90fd7c239a57d3c6cdaab8e9ef3a5475084aa27fb3e3ad') { localStorage.setItem('vx-ok', h); document.documentElement.classList.remove('locked'); }
+        else document.getElementById('gerr').hidden = false;
+      });
+    </script>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded">Saltar al contenido</a>
     <Header />
     <main id="main"><slot /></main>
