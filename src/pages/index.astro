@@ -4,16 +4,6 @@ import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { SITE, SERVICES, ACCENT, PHOTO } from '../data/site';
 
-const faqs = [
-  { q: '¿Cuánto cuesta organizar un evento de empresa con Vórtice?', a: 'Depende del tipo de evento, el número de personas y el espacio. Cada propuesta es a medida: cuéntanos qué necesitáis y te respondemos en menos de 24 horas.' },
-  { q: '¿Dónde se hacen los eventos?', a: 'En tus instalaciones, al aire libre o en nuestros espacios, Adventrix y Nueva Dehesa. Y si hace falta, vamos donde estéis.' },
-  { q: '¿Para cuántas personas podéis organizar un evento?', a: 'Adaptamos cada propuesta al tamaño del grupo, desde un departamento pequeño hasta la plantilla completa con sus familias.' },
-  { q: '¿Se puede combinar formación y team building?', a: 'Sí. Muchas empresas unen una sesión formativa con una dinámica de equipo en la misma jornada.' },
-];
-const faqSchema = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
 const clientes = [
   { n: 'Laboratorios Valquer', f: 'valquer', w: 449, h: 160 },
   { n: 'Puy du Fou España', f: 'puy-du-fou', w: 453, h: 160 },
@@ -42,7 +32,6 @@ const channels = [
 <Base
   title="Vórtice Eventos | Eventos de empresa a medida"
   description="Agencia de eventos para empresas: team building, fiestas de empresa y formación. Todo incluido."
-  schema={[faqSchema]}
 >
   <!-- HERO -->
   <section data-hero class="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-20">
@@ -158,19 +147,6 @@ const channels = [
         </li>
       ))}
     </ol>
-  </section>
-
-  <!-- FAQ -->
-  <section class="mx-auto max-w-3xl px-5 pt-28">
-    <h2 class="reveal text-5xl md:text-6xl">Preguntas <em>frecuentes</em></h2>
-    <div class="mt-10 grid gap-3">
-      {faqs.map((f, i) => (
-        <details class="reveal glass rounded-2xl p-5 md:p-6" style={`--delay:${i * 60}ms`}>
-          <summary class="font-bold cursor-pointer flex justify-between gap-4 items-center">{f.q}<span class="plus text-2xl text-[color:var(--p)] transition-transform">+</span></summary>
-          <p class="mt-3 text-mute">{f.a}</p>
-        </details>
-      ))}
-    </div>
   </section>
 
   <!-- CONTACTO -->
