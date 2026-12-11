@@ -4,37 +4,16 @@ const year = new Date().getFullYear();
 ---
 <footer class="relative mt-32 overflow-hidden border-t border-white/10 pb-24 md:pb-0">
   <div class="aurora !top-auto !bottom-0 !h-full opacity-60" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-  <div class="relative z-10 mx-auto max-w-6xl px-5 pt-20">
-    <div class="flex items-end gap-4 md:gap-8">
-      <img src="/img/simbolo-vortice-blanco.png" alt="" width="261" height="256" class="h-[clamp(4rem,14vw,11rem)] w-auto" loading="lazy" />
-      <p class="font-display text-[clamp(4rem,17vw,14rem)] leading-[0.85] outline select-none" aria-hidden="true">Vórtice</p>
+  <div class="relative z-10 mx-auto max-w-6xl px-5 pt-12">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <a href="/" aria-label="Vórtice Eventos, inicio"><img src="/img/logo-vortice-blanco-sm.png" alt="Vórtice Eventos" width="139" height="72" class="h-12 w-auto" loading="lazy" /></a>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 font-semibold text-mute">
+        <li><a class="hover:text-fg" href={SITE.phoneHref}>{SITE.phone}</a></li>
+        <li><a class="hover:text-fg" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a class="hover:text-fg" href={SITE.instagram} rel="noopener">Instagram</a></li>
+        <li><a class="hover:text-fg" href={SITE.facebook} rel="noopener">Facebook</a></li>
+      </ul>
     </div>
-    <div class="mt-14 grid gap-10 md:grid-cols-4">
-      <div class="md:col-span-2">
-        <p class="font-display text-3xl">Eventos a medida <em>para empresas</em></p>
-        <p class="mt-4 text-mute max-w-sm">Team building, fiestas de empresa y formación. Cuidamos hasta el último detalle.</p>
-        <address class="mt-6 not-italic text-mute leading-relaxed">
-          <a class="text-fg hover:text-[#7fd3ff]" href={SITE.phoneHref}>{SITE.phone}</a><br />
-          <a class="text-fg hover:text-[#7fd3ff]" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </address>
-      </div>
-      <nav aria-label="Secciones">
-        <p class="font-bold text-[#7fd3ff] mb-3">Secciones</p>
-        <ul class="space-y-2 text-mute">
-          <li><a class="hover:text-fg" href="/#servicios">Servicios</a></li>
-          <li><a class="hover:text-fg" href="/#espacios">Espacios</a></li>
-          <li><a class="hover:text-fg" href="/#como-trabajamos">Cómo trabajamos</a></li>
-          <li><a class="hover:text-fg" href="/#contacto">Contacto</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Redes">
-        <p class="font-bold text-[#7fd3ff] mb-3">Síguenos</p>
-        <ul class="space-y-2 text-mute">
-          <li><a class="hover:text-fg" href={SITE.instagram} rel="noopener">Instagram</a></li>
-          <li><a class="hover:text-fg" href={SITE.facebook} rel="noopener">Facebook</a></li>
-        </ul>
-      </nav>
-    </div>
-    <p class="mt-16 border-t border-white/10 py-6 text-center text-sm text-mute">© {year} Vórtice Eventos · <a class="hover:text-fg underline" href="/privacidad">Privacidad</a></p>
+    <p class="mt-10 border-t border-white/10 py-6 text-center text-sm text-mute">© {year} Vórtice Eventos · <a class="hover:text-fg underline" href="/privacidad">Privacidad</a></p>
   </div>
 </footer>
