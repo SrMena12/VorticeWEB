@@ -182,31 +182,21 @@ const channels = [
     <ul class="mt-10 grid sm:grid-cols-3 gap-4">
       {channels.map((c, i) => (
         <li class="reveal" style={`--delay:${i * 80}ms`}>
-          <a href={c.h} rel="noopener" class={`group block rounded-[1.75rem] p-5 md:p-7 h-full transition-transform hover:translate-y-[3px] ${c.cls}`} style={`box-shadow:0 10px 0 -3px ${c.sh}`}>
+          <a href={c.h} rel="noopener" class={`group block rounded-[1.75rem] p-5 lg:p-7 h-full transition-transform hover:translate-y-[3px] ${c.cls}`} style={`box-shadow:0 10px 0 -3px ${c.sh}`}>
             <svg viewBox="0 0 24 24" class="size-9 md:size-11" fill="currentColor" aria-hidden="true"><path d={c.icon} /></svg>
             <span class="mt-4 block font-display text-2xl md:text-3xl">{c.t}</span>
-            <span class="mt-1 block text-sm md:text-base font-semibold break-words">{c.v}</span>
+            <span class="mt-1 block text-sm lg:text-base font-semibold break-words">{c.v}</span>
           </a>
         </li>
       ))}
     </ul>
 
-    <div class="mt-16 grid gap-8 lg:grid-cols-5 items-start">
-      <div class="lg:col-span-3">
+    <div class="mt-16 max-w-3xl">
+      <div>
         <h3 class="reveal text-4xl md:text-5xl">Cuéntanos tu <em>idea</em></h3>
         <p class="reveal mt-3 text-mute" style="--delay:80ms">Rellena lo que sepas, con eso ya empezamos a prepararte una propuesta.</p>
         <div class="reveal mt-7" style="--delay:140ms"><ContactForm /></div>
       </div>
-      <aside class="lg:col-span-2 grid gap-5 lg:mt-20">
-        <ol class="reveal grid gap-3">
-          {steps.map(([n, t, d]) => (
-            <li class="glass rounded-2xl p-4 flex gap-4 items-center">
-              <span class="grid place-items-center size-10 shrink-0 rounded-full bg-[color:var(--acc)] text-[color:var(--acc-on)] font-display text-xl">{Number(n)}</span>
-              <span><strong class="block">{t}</strong><span class="text-sm text-mute">{d}</span></span>
-            </li>
-          ))}
-        </ol>
-      </aside>
     </div>
   </section>
 
